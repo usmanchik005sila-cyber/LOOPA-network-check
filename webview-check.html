@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>LOOPA — тест Telegram</title>
+<style>body{font:16px system-ui,sans-serif;margin:1em} li{margin:.8em 0;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<h1>LOOPA открылась на тестовом адресе</h1>
+<p>Проверяем загрузку внутри Telegram. Вход в аккаунт здесь не выполняется.</p>
+<ul>
+<li id="telegram">Telegram SDK · ожидание</li>
+<li id="index">HTML LOOPA · ожидание</li>
+</ul>
+<script>
+(function(){
+  var status=document.getElementById('telegram');
+  var sdk=document.createElement('script');
+  function readyFallback(){
+    try {
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+        window.TelegramWebviewProxy.postEvent('web_app_ready','""');
+      }
+    } catch (_) {}
+  }
+  var sdkTimeout=setTimeout(function(){
+    status.textContent='Telegram SDK · тайм-аут 10 с';
+    readyFallback();
+  },10000);
+  sdk.async=true;
+  sdk.src='https://telegram.org/js/telegram-web-app.js';
+  sdk.onload=function(){
+    clearTimeout(sdkTimeout);
+    try {
+      var app=window.Telegram && window.Telegram.WebApp;
+      if (!app) throw Error();
+      app.ready();
+      status.textContent=app.initData ? 'Telegram SDK · загружен, запуск внутри Telegram подтверждён'
+        : 'Telegram SDK · загружен. Для теста открой страницу кнопкой в боте.';
+    } catch (_) {
+      status.textContent='Telegram SDK · ошибка запуска';
+      readyFallback();
+    }
+  };
+  sdk.onerror=function(){
+    clearTimeout(sdkTimeout);
+    status.textContent='Telegram SDK · ошибка загрузки';
+    readyFallback();
+  };
+  document.head.appendChild(sdk);
+  var indexStatus=document.getElementById('index');
+  var req=new XMLHttpRequest();
+  req.open('GET','index.html?webview-check='+Date.now());
+  req.timeout=12000;
+  req.responseType='arraybuffer';
+  req.onload=function(){
+    var bytes=req.response ? req.response.byteLength : 0;
+    var tail=req.response ? String.fromCharCode.apply(null,new Uint8Array(req.response,Math.max(0,bytes-96))) : '';
+    indexStatus.textContent='HTML LOOPA · HTTP '+req.status+' · '+bytes+' байт · '+
+      (req.status===200 && /<\/html>\s*$/i.test(tail) ? 'получен целиком' : 'конец документа не найден');
+  };
+  req.ontimeout=function(){indexStatus.textContent='HTML LOOPA · тайм-аут 12 с';};
+  req.onerror=function(){indexStatus.textContent='HTML LOOPA · ошибка сети';};
+  req.send();
+})();
+</script>
+</body>
+</html>
