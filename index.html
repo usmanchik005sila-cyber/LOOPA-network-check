@@ -3,7 +3,7 @@
 <head>
 <!-- LOOPA v91: expanded cinema player, unobstructed chat, subtle PWA support -->
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://telegram.org/js/telegram-web-app.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ https://vkvideo.ru/js/api/videoplayer.js https://vkvideo.ru/dist/public/api/ 'sha256-L94AM4vynV7o31qMfMvNPlApbf00TfRrWmsyQmX5iLU=' 'sha256-ed/qhpLsqGK2NhYdE35ScaHRkG5UwfhTH6tEsv+evcc=' 'sha256-QS/Wt6N6Xo0YQGu6LzZBP5D21KdPu5R0sXLAUe3l9gI=' 'sha256-30n8rIQNriYaV76TlkHYi7d1wmbhEh7EfSAfAXH2Yn0=' 'sha256-TMsA9WrC7YelfChMdm+25Rq45rrD6OliJj5FgVuVuPM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ytimg.com https://*.ytimg.com https://youtube.com https://*.youtube.com https://userapi.com https://*.userapi.com https://vk.com https://*.vk.com https://vk.ru https://*.vk.ru https://vkvideo.ru https://*.vkvideo.ru https://rutube.ru https://*.rutube.ru https://rtbcdn.ru https://*.rtbcdn.ru; connect-src 'self' https://wnubqzwsvclvcvozibtc.supabase.co wss://wnubqzwsvclvcvozibtc.supabase.co; frame-src https://www.youtube.com https://vkvideo.ru https://rutube.ru; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://telegram.org/js/telegram-web-app.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ https://vkvideo.ru/js/api/videoplayer.js https://vkvideo.ru/dist/public/api/ 'sha256-L94AM4vynV7o31qMfMvNPlApbf00TfRrWmsyQmX5iLU=' 'sha256-ed/qhpLsqGK2NhYdE35ScaHRkG5UwfhTH6tEsv+evcc=' 'sha256-QS/Wt6N6Xo0YQGu6LzZBP5D21KdPu5R0sXLAUe3l9gI=' 'sha256-30n8rIQNriYaV76TlkHYi7d1wmbhEh7EfSAfAXH2Yn0=' 'sha256-gyfNYg5jm0/VgSJExz/QiiPmDV0Pr8cKw1wMgkzoJPs='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ytimg.com https://*.ytimg.com https://youtube.com https://*.youtube.com https://userapi.com https://*.userapi.com https://vk.com https://*.vk.com https://vk.ru https://*.vk.ru https://vkvideo.ru https://*.vkvideo.ru https://rutube.ru https://*.rutube.ru https://rtbcdn.ru https://*.rtbcdn.ru; connect-src 'self' https://wnubqzwsvclvcvozibtc.supabase.co wss://wnubqzwsvclvcvozibtc.supabase.co; frame-src https://www.youtube.com https://vkvideo.ru https://rutube.ru; worker-src 'self' blob:">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0c">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3751,7 +3751,7 @@ html[data-loopa-entry="recovery"] #auth-guest :is(.auth-intro,.auth-switch,#auth
     }
     byId('shareRoomLink').onclick=async()=>{
       if(!roomState)return;
-      const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('room',roomState.code);
+      const url=new URL(SITE_URL);url.searchParams.set('room',roomState.code);
       const invitation={title:'Комната LOOPA',text:'🎬 Смотри со мной в LOOPA! 🍿\n\n'+url.href};
       try{
         if(isTelegramMiniApp&&typeof telegramWebApp.shareMessage==='function'){
